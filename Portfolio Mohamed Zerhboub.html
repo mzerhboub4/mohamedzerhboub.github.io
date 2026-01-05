@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Étudiant BTS SIO SISR</title>
+    <meta name="description" content="Portfolio professionnel - Étudiant en BTS SIO option SISR. Spécialisé en infrastructures réseaux et systèmes.">
+    <style>
+        :root {
+            --color-primary: #C91E63;
+            --color-primary-dark: #880E4F;
+            --color-primary-light: #E91E63;
+            --color-secondary: #7B1FA2;
+            --color-accent: #FF1493;
+            --color-bg: #0a0a0a;
+            --color-surface: #1a1a1a;
+            --color-text: #ffffff;
+            --color-text-light: #b0b0b0;
+            --color-border: #2a2a2a;
+            --color-success: #4CAF50;
+            --color-warning: #FF9800;
+            --color-error: #FF1493;
+            --color-gradient-1: #C91E63;
+            --color-gradient-2: #7B1FA2;
+            --color-gradient-3: #FF1493;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 5px rgba(193, 30, 99, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(193, 30, 99, 0.6);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 50%, var(--color-accent) 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 20, 147, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 300;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--color-accent), var(--color-primary));
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.4s ease;
+            border: 2px solid var(--color-accent);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            margin-top: 2rem;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .cta-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(193, 30, 99, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        /* Header Navigation */
+        header {
+            background-color: var(--color-surface);
+            box-shadow: 0 4px 30px rgba(193, 30, 99, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background-color: rgba(26, 26, 26, 0.95);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--color-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--color-text);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: white;
+            color: var(--color-primary);
+            padding: 0.8rem 2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 2rem;
+            text-align: center;
+            background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            padding-bottom: 1rem;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            color: var(--color-text-light);
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: var(--color-surface);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            box-shadow: 0 8px 32px rgba(193, 30, 99, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(193, 30, 99, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--color-primary);
+            box-shadow: 0 20px 50px rgba(193, 30, 99, 0.3);
+        }
+
+        .skill-card:hover::before {
+            left: 100%;
+        }
+
+        .skill-card h3 {
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            padding: 0.5rem 0;
+            color: var(--color-text-light);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-list li:before {
+            content: "✓";
+            color: var(--color-success);
+            font-weight: bold;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--color-surface);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(193, 30, 99, 0.15);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid var(--color-border);
+            position: relative;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            transition: all 0.6s ease;
+            z-index: 1;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(193, 30, 99, 0.4);
+            border-color: var(--color-primary);
+        }
+
+        .project-card:hover::before {
+            width: 100%;
+            height: 100%;
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 50%, var(--color-accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-image::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .project-content p {
+            color: var(--color-text-light);
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+
+        .tech-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+
+        .tech-tag {
+            display: inline-block;
+            background-color: var(--color-primary);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Experience Section */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-left: 3rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-left: 3px solid var(--color-secondary);
+            padding-left: 2rem;
+        }
+
+        .timeline-item:last-child {
+            border-left: none;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -11px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            border-radius: 50%;
+            border: 3px solid var(--color-surface);
+            box-shadow: 0 0 0 3px var(--color-primary), 0 0 15px rgba(193, 30, 99, 0.5);
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .timeline-item h3 {
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-date {
+            color: var(--color-secondary);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .timeline-content {
+            color: var(--color-text-light);
+        }
+
+        /* Contact Section */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            background: var(--color-surface);
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(193, 30, 99, 0.2);
+        }
+
+        .contact-info h3,
+        .contact-form-container h3 {
+            color: var(--color-primary);
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 1rem;
+            border-radius: 8px;
+            background: rgba(193, 30, 99, 0.05);
+            border-left: 3px solid transparent;
+        }
+
+        .contact-link:hover {
+            background: rgba(193, 30, 99, 0.15);
+            border-left-color: var(--color-primary);
+            transform: translateX(5px);
+            color: var(--color-primary);
+        }
+
+        .contact-icon {
+            width: 24px;
+            height: 24px;
+            min-width: 24px;
+            color: var(--color-primary);
+        }
+
+        /* Form Styles */
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1rem;
+            background: var(--color-bg);
+            border: 2px solid var(--color-border);
+            border-radius: 8px;
+            color: var(--color-text);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 20px rgba(193, 30, 99, 0.3);
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-highlight {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+            transition: width 0.3s ease;
+        }
+
+        .form-input:focus ~ .form-highlight {
+            width: 100%;
+        }
+
+        .form-button {
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        .form-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .form-button:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .form-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(193, 30, 99, 0.4);
+        }
+
+        .form-message {
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            animation: fadeInUp 0.5s ease-out;
+        }
+
+        .form-message.success {
+            background: rgba(76, 175, 80, 0.2);
+            color: var(--color-success);
+            border: 2px solid var(--color-success);
+        }
+
+        .form-message.error {
+            background: rgba(255, 20, 147, 0.2);
+            color: var(--color-accent);
+            border: 2px solid var(--color-accent);
+        }
+
+        @media (max-width: 768px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--color-text);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--color-border);
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-text);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cert-card {
+            background: var(--color-surface);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(193, 30, 99, 0.1);
+            border-top: 4px solid var(--color-primary);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cert-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-accent), var(--color-primary));
+            animation: slideInLeft 1s ease-out forwards;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(193, 30, 99, 0.3);
+        }
+
+        .cert-card h4 {
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .cert-card p {
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header>
+        <nav>
+            <div class="logo">Mohamed Zerhboub</div>
+            <ul class="nav-links">
+                <li><a href="#about">À Propos</a></li>
+                <li><a href="#skills">Compétences</a></li>
+                <li><a href="#projects">Projets</a></li>
+                <li><a href="#experience">Parcours</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Bienvenue</h1>
+            <p>Je suis <strong>Mohamed Zerhboub</strong></p>
+            <p>Étudiant BTS SIO - Option SISR</p>
+            <p style="font-size: 1rem; opacity: 0.9;">Spécialisé en Infrastructures Réseaux & Systèmes | Passionné par la Technologie</p>
+            <a href="#contact" class="cta-button">Me Contacter</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- About Section -->
+        <section id="about">
+            <h2>À Propos de Moi</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Qui suis-je ?</h3>
+                    <p>Je suis un étudiant passionné par l'informatique et spécialisé dans les infrastructures réseaux et systèmes. En première année de BTS SIO option SISR, j'ai acquis des connaissances solides en administration réseau, maintenance d'infrastructures IT et sécurité informatique.</p>
+                    <p>Motivé par les défis techniques et toujours en quête de nouvelles compétences, je mets en pratique mes apprentissages à travers des projets concrets et des stages en entreprise. Mon objectif est de devenir un administrateur réseaux compétent, capable de concevoir et maintenir des infrastructures robustes et sécurisées.</p>
+                    <p>Rigoureux, à l'écoute et travailleur, je suis prêt à relever les défis du monde professionnel de l'informatique.</p>
+                </div>
+                <div>
+                    <h3>Ma formation</h3>
+                    <p><strong>BTS Services Informatiques aux Organisations</strong></p>
+                    <p>Option : Solutions d'Infrastructure, Systèmes et Réseaux (SISR)</p>
+                    <p style="margin-top: 1rem; color: var(--color-secondary); font-weight: bold;">Formation professionnalisante de 2 ans</p>
+                    <p style="margin-top: 1rem; font-size: 0.9rem;">La formation SISR prépare aux métiers de :</p>
+                    <ul class="skill-list">
+                        <li>Administrateur Systèmes et Réseaux</li>
+                        <li>Technicien Réseaux et Infrastructure</li>
+                        <li>Responsable Sécurité Informatique</li>
+                        <li>Technicien Support et Exploitation</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2>Compétences Techniques</h2>
+            <div class="skills-grid">
+                <!-- Réseaux -->
+                <div class="skill-card">
+                    <h3>Réseaux</h3>
+                    <ul class="skill-list">
+                        <li>TCP/IP et protocoles réseaux</li>
+                        <li>Configuration commutateurs</li>
+                        <li>Routage et VLAN</li>
+                        <li>Adressage IP (IPv4/IPv6)</li>
+                        <li>DNS et DHCP</li>
+                        <li>Cisco (IOS basics)</li>
+                    </ul>
+                </div>
+
+                <!-- Systèmes d'Exploitation -->
+                <div class="skill-card">
+                    <h3>Systèmes d'Exploitation</h3>
+                    <ul class="skill-list">
+                        <li>Windows Server 2019/2022</li>
+                        <li>Active Directory</li>
+                        <li>Linux (Ubuntu, CentOS)</li>
+                        <li>Gestion des utilisateurs</li>
+                        <li>Permissions NTFS/Linux</li>
+                        <li>GPO (Group Policy)</li>
+                    </ul>
+                </div>
+
+                <!-- Sécurité IT -->
+                <div class="skill-card">
+                    <h3>Sécurité Informatique</h3>
+                    <ul class="skill-list">
+                        <li>Firewall et pare-feu</li>
+                        <li>VPN et tunnels sécurisés</li>
+                        <li>Certificats SSL/TLS</li>
+                        <li>Audit de sécurité</li>
+                        <li>Protection contre les menaces</li>
+                        <li>Conformité RGPD basique</li>
+                    </ul>
+                </div>
+
+                <!-- Virtualisation -->
+                <div class="skill-card">
+                    <h3>Virtualisation</h3>
+                    <ul class="skill-list">
+                        <li>VMware vSphere</li>
+                        <li>Hyper-V (Microsoft)</li>
+                        <li>VirtualBox</li>
+                        <li>Docker basics</li>
+                        <li>Déploiement VMs</li>
+                        <li>Gestion ressources</li>
+                    </ul>
+                </div>
+
+                <!-- Administration -->
+                <div class="skill-card">
+                    <h3>Administration Systèmes</h3>
+                    <ul class="skill-list">
+                        <li>Gestion des services</li>
+                        <li>Logs et monitoring</li>
+                        <li>Sauvegarde et restauration</li>
+                        <li>Maintenance préventive</li>
+                        <li>Ticketing (support)</li>
+                        <li>Backup & Disaster Recovery</li>
+                    </ul>
+                </div>
+
+                <!-- Outils -->
+                <div class="skill-card">
+                    <h3>Outils & Logiciels</h3>
+                    <ul class="skill-list">
+                        <li>Packet Tracer (Cisco)</li>
+                        <li>Wireshark (analyse réseau)</li>
+                        <li>Git & GitHub</li>
+                        <li>Microsoft Office</li>
+                        <li>Powershell</li>
+                        <li>SSH & Putty</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <h2>Projets Réalisés</h2>
+            <div class="projects-grid">
+                <!-- Projet 1 -->
+                <div class="project-card">
+                    <div class="project-image"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" style="width: 60px; height: 60px;"><circle cx="50" cy="50" r="15"/><circle cx="30" cy="30" r="8"/><circle cx="70" cy="30" r="8"/><circle cx="30" cy="70" r="8"/><circle cx="70" cy="70" r="8"/><line x1="40" y1="40" x2="60" y2="40"/><line x1="40" y1="60" x2="60" y2="60"/><line x1="40" y1="50" x2="30" y2="70"/><line x1="60" y1="50" x2="70" y2="70"/></svg></div>
+                    <div class="project-content">
+                        <h3>Infrastructure Réseau Complète</h3>
+                        <p>Conception et déploiement d'une infrastructure réseau pour petite/moyenne entreprise avec segmentation VLAN, routage et sécurité.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Cisco</span>
+                            <span class="tech-tag">VLAN</span>
+                            <span class="tech-tag">Routage</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--color-success);">✓ Réalisé en équipe - Formation BTS</p>
+                    </div>
+                </div>
+
+                <!-- Projet 2 -->
+                <div class="project-card">
+                    <div class="project-image"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" style="width: 60px; height: 60px;"><ellipse cx="50" cy="25" rx="25" ry="12"/><line x1="25" y1="25" x2="25" y2="75"/><line x1="75" y1="25" x2="75" y2="75"/><ellipse cx="50" cy="75" rx="25" ry="12"/><line x1="50" y1="25" x2="50" y2="75"/><path d="M 30 50 Q 50 55 70 50" stroke="currentColor" stroke-width="2" fill="none"/></svg></div>
+                    <div class="project-content">
+                        <h3>Serveur Active Directory</h3>
+                        <p>Mise en place d'une architecture Active Directory avec GPO, gestion des utilisateurs et groupes, partages réseau sécurisés.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Windows Server</span>
+                            <span class="tech-tag">Active Directory</span>
+                            <span class="tech-tag">GPO</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--color-success);">✓ Projet personnel - Environnement virtuel</p>
+                    </div>
+                </div>
+
+                <!-- Projet 3 -->
+                <div class="project-card">
+                    <div class="project-image"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" style="width: 60px; height: 60px;"><path d="M 50 20 L 75 35 L 75 55 Q 50 80 50 80 Q 25 80 25 55 L 25 35 Z"/><polyline points="40,50 50,60 65,40" fill="none" stroke="currentColor" stroke-width="2"/></svg></div>
+                    <div class="project-content">
+                        <h3>Configuration Firewall & VPN</h3>
+                        <p>Configuration d'un pare-feu, mise en place de règles de sécurité et VPN pour accès à distance sécurisé.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Firewall</span>
+                            <span class="tech-tag">VPN</span>
+                            <span class="tech-tag">Sécurité</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--color-success);">✓ TP/Projet étudiant</p>
+                    </div>
+                </div>
+
+                <!-- Projet 4 -->
+                <div class="project-card">
+                    <div class="project-image"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" style="width: 60px; height: 60px;"><line x1="20" y1="75" x2="80" y2="75"/><line x1="20" y1="75" x2="20" y2="20"/><rect x="30" y="50" width="8" height="25" fill="currentColor" opacity="0.6"/><rect x="45" y="35" width="8" height="40" fill="currentColor" opacity="0.6"/><rect x="60" y="25" width="8" height="50" fill="currentColor" opacity="0.6"/><rect x="75" y="40" width="8" height="35" fill="currentColor" opacity="0.6"/></svg></div>
+                    <div class="project-content">
+                        <h3>Monitoring et Supervision</h3>
+                        <p>Installation et configuration d'outils de monitoring réseau, analyse du trafic et détection d'anomalies.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Wireshark</span>
+                            <span class="tech-tag">Logs</span>
+                            <span class="tech-tag">Monitoring</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--color-success);">✓ TP formation</p>
+                    </div>
+                </div>
+
+                <!-- Projet 5 -->
+                <div class="project-card">
+                    <div class="project-image"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" style="width: 60px; height: 60px;"><rect x="20" y="20" width="60" height="25" rx="3"/><circle cx="30" cy="32" r="3" fill="currentColor"/><rect x="45" y="28" width="20" height="9" rx="2" fill="currentColor" opacity="0.3"/><rect x="20" y="55" width="60" height="25" rx="3"/><circle cx="30" cy="67" r="3" fill="currentColor"/><rect x="45" y="63" width="20" height="9" rx="2" fill="currentColor" opacity="0.3"/><line x1="20" y1="47" x2="80" y2="47" stroke="currentColor" stroke-width="1"/></svg></div>
+                    <div class="project-content">
+                        <h3>Virtualisation Infrastructure</h3>
+                        <p>Déploiement d'infrastructure virtualisée avec plusieurs serveurs, gestion des ressources et haute disponibilité.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">VMware</span>
+                            <span class="tech-tag">Hyperviseur</span>
+                            <span class="tech-tag">Clustering</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--color-success);">✓ Projet en laboratoire</p>
+                    </div>
+                </div>
+
+                <!-- Projet 6 -->
+                <div class="project-card">
+                    <div class="project-image"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5" style="width: 60px; height: 60px;"><path d="M 30 25 L 25 25 Q 20 25 20 30 L 20 80 Q 20 85 25 85 L 50 85"/><path d="M 70 25 L 75 25 Q 80 25 80 30 L 80 80 Q 80 85 75 85 L 50 85"/><line x1="50" y1="25" x2="50" y2="85"/><line x1="35" y1="40" x2="65" y2="40"/><line x1="35" y1="55" x2="65" y2="55"/><line x1="35" y1="70" x2="65" y2="70"/></svg></div>
+                    <div class="project-content">
+                        <h3>Documentation Technique</h3>
+                        <p>Rédaction de documentation technique pour infrastructure, procédures de maintenance et guides d'administration.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Documentation</span>
+                            <span class="tech-tag">Procédures</span>
+                            <span class="tech-tag">IT</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--color-success);">✓ Compétence transversale</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience">
+            <h2>Parcours Professionnel</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>Stage 1ère année BTS SISR</h3>
+                    <p class="timeline-date">Juin - Juillet 2024</p>
+                    <p class="timeline-content">
+                        Stage de découverte en entreprise (4 semaines). Observations pratiques des infrastructures IT, participation à des tâches techniques de maintenance et initiation aux procédures d'exploitation systèmes et réseaux.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Entrée en BTS SIO SISR</h3>
+                    <p class="timeline-date">Septembre 2023</p>
+                    <p class="timeline-content">
+                        Début de la formation BTS Services Informatiques aux Organisations, option Solutions d'Infrastructure, Systèmes et Réseaux. Apprentissage des fondamentaux en réseaux, systèmes et administration.
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <h3>Baccalauréat STL</h3>
+                    <p class="timeline-date">2023</p>
+                    <p class="timeline-content">
+                        Obtention du Baccalauréat Scientifique et Technologique Laboratoire (STL) au Lycée Louise Michel. Formation scientifique et technologique permettant l'accès à l'enseignement supérieur technique spécialisé.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications & Cours Section -->
+        <section id="certifications">
+            <h2>Formations & Certifications</h2>
+            <div class="certs-grid">
+                <div class="cert-card">
+                    <h4>CCNA: Switching, Routing & Wireless</h4>
+                    <p>Sept 2025 - Jun 2026</p>
+                    <p style="font-size: 0.85rem; margin-top: 0.5rem;">Niveau: Avancé</p>
+                </div>
+                <div class="cert-card">
+                    <h4>Principes de Cybersécurité</h4>
+                    <p>Sept 2025 - Jun 2026</p>
+                    <p style="font-size: 0.85rem; margin-top: 0.5rem;">Niveau: Intermédiaire</p>
+                </div>
+                <div class="cert-card">
+                    <h4>Getting Started with Cisco Packet Tracer</h4>
+                    <p>En cours</p>
+                    <p style="font-size: 0.85rem; margin-top: 0.5rem;">Niveau: Débutant</p>
+                </div>
+                <div class="cert-card">
+                    <h4>Introduction aux Réseaux - CCNA</h4>
+                    <p>Nov 2024 - Oct 2025</p>
+                    <p style="font-size: 0.85rem; margin-top: 0.5rem;">Niveau: Débutant</p>
+                </div>
+                <div class="cert-card">
+                    <h4>IT Essentials 7</h4>
+                    <p>Sept 2024 - Jun 2025</p>
+                    <p style="font-size: 0.85rem; margin-top: 0.5rem;">Niveau: Intermédiaire</p>
+                </div>
+                <div class="cert-card">
+                    <h4>Cloud Computing & Azure</h4>
+                    <p>Prévu 2025-2026</p>
+                    <p style="font-size: 0.85rem; margin-top: 0.5rem;">Niveau: Intermédiaire</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="contact-wrapper">
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <h3>Me Contacter Directement</h3>
+                    <div class="contact-links">
+                        <a href="mailto:mzerhboub4@gmail.com" class="contact-link">
+                            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+                            mzerhboub4@gmail.com
+                        </a>
+                        <a href="tel:+33659132524" class="contact-link">
+                            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            +33 6 59 13 25 24
+                        </a>
+                        <a href="https://www.linkedin.com/in/mohamed-zerhboub-139661327/" class="contact-link" target="_blank">
+                            <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                            LinkedIn
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-container">
+                    <h3>Envoyer un Message</h3>
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-group">
+                            <input type="text" placeholder="Votre Nom" class="form-input" required>
+                            <span class="form-highlight"></span>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" placeholder="Votre Email" class="form-input" required>
+                            <span class="form-highlight"></span>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="Sujet" class="form-input" required>
+                            <span class="form-highlight"></span>
+                        </div>
+                        <div class="form-group">
+                            <textarea placeholder="Votre Message..." class="form-input form-textarea" rows="5" required></textarea>
+                            <span class="form-highlight"></span>
+                        </div>
+                        <button type="submit" class="form-button">Envoyer le Message</button>
+                        <div class="form-message" id="formMessage" style="display: none;"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Portfolio BTS SIO SISR | Conçu pour montrer mes compétences en infrastructures réseaux</p>
+    </footer>
+
+    <script>
+        // Navigation active smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Highlight current section in navigation
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section[id]');
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.style.color = 'var(--color-primary)';
+                    link.style.fontWeight = 'bold';
+                }
+            });
+        });
+
+        // Contact Form Handler
+        document.getElementById('contactForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const form = this;
+            const formMessage = document.getElementById('formMessage');
+            const inputs = form.querySelectorAll('input, textarea');
+            const allFilled = Array.from(inputs).every(input => input.value.trim() !== '');
+
+            if (!allFilled) {
+                formMessage.className = 'form-message error';
+                formMessage.textContent = '❌ Veuillez remplir tous les champs';
+                formMessage.style.display = 'block';
+                return;
+            }
+
+            // Simulate form submission
+            formMessage.className = 'form-message success';
+            formMessage.textContent = '✅ Message envoyé avec succès ! Je vous répondrai rapidement.';
+            formMessage.style.display = 'block';
+
+            // Reset form
+            form.reset();
+
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                formMessage.style.display = 'none';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
